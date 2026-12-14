@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy These Assets, And The Government Will Fund It For You</title>
+  <style>
+    :root {
+      --bg-abyss: #020714;
+      --bg-navy: #06142e;
+      --bg-card: rgba(10, 26, 56, 0.74);
+      --bg-card-hover: rgba(14, 35, 74, 0.9);
+      --border-subtle: rgba(96, 165, 250, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --text-primary: #ecf3ff;
+      --text-body: #cce0fa;
+      --text-muted: #8aa5ce;
+      --accent-sky: #38bdf8;
+      --accent-blue: #60a5fa;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --shadow-glow: 0 22px 60px rgba(1, 8, 24, 0.68), 0 0 42px rgba(56, 189, 248, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --body-size: 1.0625rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-abyss);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.72;
+      background:
+        radial-gradient(ellipse 80% 50% at 14% -8%, rgba(37, 99, 235, 0.3), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(14, 165, 233, 0.2), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 50% 100%, rgba(30, 58, 138, 0.36), transparent 70%),
+        linear-gradient(165deg, #020614 0%, #06142e 38%, #0a1f45 72%, #030a1c 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 34, 68, 0.72);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 3px;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(4, 12, 30, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      flex-shrink: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: rgba(8, 22, 50, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.85rem;
+      width: 220px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, width 0.25s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      width: 255px;
+    }
+
+    .btn-pill {
+      background: rgba(14, 36, 76, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-pill:hover,
+    .btn-pill.active {
+      border-color: var(--border-bright);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.48), rgba(14, 165, 233, 0.34));
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 2.65rem 2.4rem;
+      background: linear-gradient(135deg, rgba(16, 44, 94, 0.88) 0%, rgba(7, 21, 48, 0.94) 58%, rgba(12, 34, 74, 0.86) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.26);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+
+    .meta-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      color: #bfe0ff;
+    }
+
+    .badge-muted {
+      background: rgba(15, 34, 68, 0.68);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 15%, #b8dcff 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      max-width: 72ch;
+      color: var(--text-body);
+      font-size: 1.07rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .pillar-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .pillar-box {
+      padding: 1.1rem 1.2rem;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(7, 20, 46, 0.86), rgba(13, 36, 78, 0.65));
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+    }
+
+    .pillar-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-sky);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pillar-title {
+      margin-top: 0.28rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pillar-desc {
+      margin-top: 0.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .workspace.focus-mode {
+      grid-template-columns: minmax(0, 820px);
+      justify-content: center;
+    }
+
+    .workspace.focus-mode .sidebar {
+      display: none;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      padding: 1.35rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-sky);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.7rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .toc-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.34), rgba(56, 189, 248, 0.1));
+      border-left-color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .toc-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .sidebar-source {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-source a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sidebar-source a:hover {
+      text-decoration: underline;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .filter-chip {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 22, 48, 0.82);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      color: #ffffff;
+      border-color: var(--border-bright);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(125, 211, 252, 0.52);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Article Sections */
+    .article-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+
+    .section-card {
+      border-radius: 20px;
+      padding: 2rem 2.15rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 35px rgba(2, 8, 24, 0.44);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .section-card:hover {
+      border-color: rgba(96, 165, 250, 0.34);
+      background: var(--bg-card-hover);
+    }
+
+    .section-card.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .section-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 750;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .timestamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .timestamp-pill:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      max-width: 72ch;
+    }
+
+    .point-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: var(--body-size);
+      color: var(--text-body);
+    }
+
+    .point-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-blue));
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+    }
+
+    .point-list strong {
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .inline-ts {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      text-decoration: none;
+      padding: 0.05rem 0.44rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      vertical-align: baseline;
+      transition: all 0.16s ease;
+    }
+
+    .inline-ts:hover {
+      background: rgba(56, 189, 248, 0.26);
+      color: #ffffff;
+    }
+
+    /* Concept Panels */
+    .compare-grid {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .compare-box {
+      padding: 1.05rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(6, 18, 42, 0.76);
+      border: 1px solid rgba(96, 165, 250, 0.18);
+    }
+
+    .compare-box.highlight {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: linear-gradient(155deg, rgba(12, 34, 74, 0.82), rgba(7, 22, 50, 0.88));
+    }
+
+    .compare-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-sky);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .compare-head {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .compare-copy {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Interactive Cost Recovery Visualizer */
+    .tool-panel {
+      margin-top: 1.35rem;
+      padding: 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(6, 19, 44, 0.92), rgba(12, 34, 74, 0.76));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .tool-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.52rem 0.74rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 13, 32, 0.92);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent-sky);
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-body);
+      margin-bottom: 0.25rem;
+    }
+
+    .bar-row-head span:last-child {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 36, 74, 0.85);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.muted {
+      background: linear-gradient(90deg, #475569, #64748b);
+    }
+
+    /* Checklist */
+    .checklist {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(6, 18, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-bright);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.28rem;
+      accent-color: var(--accent-sky);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text {
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+
+    .check-item.checked .check-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-bright);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .hero-card {
+        padding: 1.8rem 1.35rem;
+      }
+      .section-card {
+        padding: 1.5rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Tax-Incentivized Asset Guide</span>
+      </a>
+      <div class="topbar-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Filter summary (e.g. IRS, Senate, carried)..."
+          aria-label="Filter sections"
+        />
+        <button type="button" class="btn-pill" id="fontDownBtn" title="Decrease text size">A-</button>
+        <button type="button" class="btn-pill" id="fontUpBtn" title="Increase text size">A+</button>
+        <button type="button" class="btn-pill" id="focusBtn" title="Toggle distraction-free reading">Focus Mode</button>
+        <a
+          class="btn-pill"
+          href="https://www.youtube.com/watch?v=zQkrbvVDobM"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Watch Source ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div class="meta-row">
+        <span class="badge">Business / Finance</span>
+        <span class="badge badge-muted">Created Aug 3, 2026</span>
+        <span class="badge badge-muted">8 Key Points · 4 Thematic Sections</span>
+      </div>
+      <h1>Buy These Assets, And The Government Will Fund It For You</h1>
+      <p class="hero-subtitle">
+        A clear, readable guide to how government tax policy uses incentives, accelerated cost recovery, and real estate carried-interest rules to channel capital into targeted sectors—plus why changing tax rules require specialized advisory support.
+      </p>
+
+      <div class="pillar-grid">
+        <div class="pillar-box">
+          <div class="pillar-kicker">00:01:05 · Policy Tool</div>
+          <div class="pillar-title">Incentives &amp; Credits</div>
+          <div class="pillar-desc">Tax credits and deductions steer capital toward priority areas such as low-income housing.</div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-kicker">00:04:30 · Timing</div>
+          <div class="pillar-title">Accelerated Recovery</div>
+          <div class="pillar-desc">Allows qualifying asset costs to be deducted immediately rather than spread slowly over time.</div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-kicker">00:09:34 · Structure</div>
+          <div class="pillar-title">Carried Interest</div>
+          <div class="pillar-desc">Rewards organizing and syndicating deals—taxed at capital gains rates for real estate pros.</div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-kicker">00:15:24 · Protection</div>
+          <div class="pillar-title">Specialized Tax Pros</div>
+          <div class="pillar-desc">Rapid federal and state shifts make specialized counsel essential to prevent costly errors.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace" id="workspace">
+    <aside class="sidebar" aria-label="Outline">
+      <div class="sidebar-title">Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#sec-incentives"><span>1. Tax Code Incentives</span><span class="toc-time">00:01:05</span></a></li>
+        <li><a class="toc-link" href="#sec-depreciation"><span>2. Accelerated Depreciation</span><span class="toc-time">00:04:30</span></a></li>
+        <li><a class="toc-link" href="#sec-carried"><span>3. Carried Interest &amp; IRS</span><span class="toc-time">00:09:34</span></a></li>
+        <li><a class="toc-link" href="#sec-compliance"><span>4. Rapid Rules &amp; Advisory</span><span class="toc-time">00:15:24</span></a></li>
+      </ul>
+
+      <div class="sidebar-source">
+        <strong>Source Material</strong><br />
+        Video: <a href="https://www.youtube.com/watch?v=zQkrbvVDobM" target="_blank" rel="noopener noreferrer">YouTube Source ↗</a><br />
+        <span>Updated Aug 3, 2026</span>
+      </div>
+    </aside>
+
+    <div class="article-column">
+      <div class="filter-bar" role="group" aria-label="Topic filters">
+        <button type="button" class="filter-chip active" data-filter="all">All Topics (4)</button>
+        <button type="button" class="filter-chip" data-filter="incentives">Tax Incentives</button>
+        <button type="button" class="filter-chip" data-filter="depreciation">Depreciation &amp; Legislation</button>
+        <button type="button" class="filter-chip" data-filter="carried">Carried Interest &amp; IRS</button>
+        <button type="button" class="filter-chip" data-filter="compliance">Tax Pros &amp; State Rules</button>
+      </div>
+
+      <div class="empty-search" id="emptySearch">
+        No sections matched your filter or search query. Clear your filter to view the full guide.
+      </div>
+
+      <!-- Section 1 -->
+      <article class="section-card" id="sec-incentives" data-topic="incentives">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">01</span>
+            <h2>The Tax Code as an Economic Steering Tool</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=65s" target="_blank" rel="noopener noreferrer">▶ 00:01:05</a>
+        </div>
+        <ul class="point-list">
+          <li>
+            <strong>Directed Fiscal Incentives:</strong> The tax code functions as a government tool to manipulate the economy by providing targeted incentives—such as <strong>credits and deductions</strong>—to encourage specific activities like <strong>low-income housing development</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=65s" target="_blank" rel="noopener noreferrer">00:01:05</a>.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Section 2 -->
+      <article class="section-card" id="sec-depreciation" data-topic="depreciation">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">02</span>
+            <h2>Accelerated Depreciation &amp; Legislative Reality</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=270s" target="_blank" rel="noopener noreferrer">▶ 00:04:30</a>
+        </div>
+        <ul class="point-list">
+          <li>
+            <strong>Immediate Cost Recovery Worldwide:</strong> Many countries utilize similar fiscal policies, including <strong>accelerated depreciation</strong> or <strong>cost recovery</strong>, which allow investors to deduct the cost of assets <strong>immediately</strong> rather than spreading deductions over time
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=270s" target="_blank" rel="noopener noreferrer">00:04:30</a>.
+          </li>
+          <li>
+            <strong>Bonus Depreciation Phase-Out &amp; Senate Gridlock:</strong> Bonus depreciation is scheduled to phase out starting in <strong>2023</strong>, though significant legislative changes to tax policy remain difficult to pass due to <strong>Senate voting requirements</strong> and the influence of fiscally conservative lawmakers
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=373s" target="_blank" rel="noopener noreferrer">00:06:13</a>.
+          </li>
+        </ul>
+
+        <!-- Interactive Cost Recovery Concept Visualizer -->
+        <div class="tool-panel" aria-label="Immediate vs Over-Time Cost Recovery Illustration">
+          <div class="tool-title">
+            <span>Cost Recovery Timing Visualizer</span>
+            <span class="badge badge-muted">Concept Illustration (00:04:30)</span>
+          </div>
+          <p class="tool-desc">
+            Illustrates the difference described at 00:04:30 between deducting an eligible asset share immediately (100% Year 1) versus spreading it evenly across a multi-year schedule.
+          </p>
+          <div class="input-row">
+            <div class="field">
+              <label for="assetCost">Eligible Asset / Component Basis ($)</label>
+              <input type="number" id="assetCost" value="100000" step="10000" min="1000" />
+            </div>
+            <div class="field">
+              <label for="spreadYears">Standard Straight-Line Years</label>
+              <select id="spreadYears">
+                <option value="5">5 Years</option>
+                <option value="15">15 Years</option>
+                <option value="27.5" selected>27.5 Years</option>
+                <option value="39">39 Years</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div>
+              <div class="bar-row-head">
+                <span>Immediate Cost Recovery (Year 1 Deduction)</span>
+                <span id="immOut">$100,000 (100%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-row-head">
+                <span id="stdLabel">Standard Over-Time Deduction (Year 1 of 27.5 yrs)</span>
+                <span id="stdOut">$3,636 (3.6%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill muted" id="stdBar" style="width: 3.6%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 3 -->
+      <article class="section-card" id="sec-carried" data-topic="carried">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">03</span>
+            <h2>Carried Interest &amp; Real Estate Exclusions</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=574s" target="_blank" rel="noopener noreferrer">▶ 00:09:34</a>
+        </div>
+        <ul class="point-list">
+          <li>
+            <strong>Earning Equity via Execution, Not Cash:</strong> <strong>Carried interest</strong> allows individuals to earn a share of a deal based on their effort in <strong>organizing and syndicating</strong> the investment, rather than through personal capital contribution
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=574s" target="_blank" rel="noopener noreferrer">00:09:34</a>.
+          </li>
+          <li>
+            <strong>Capital Gains vs. Ordinary Income Rates:</strong> Carried interest allows real estate professionals to have earned income taxed at <strong>capital gains rates</strong> rather than higher ordinary income rates—a benefit that has remained distinct from Wall Street regulations despite political scrutiny
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=608s" target="_blank" rel="noopener noreferrer">00:10:08</a>.
+          </li>
+          <li>
+            <strong>IRS Exclusion &amp; Future Policy Risk:</strong> The <strong>Internal Revenue Service</strong> has confirmed that real estate investors are intentionally excluded from certain restrictive carried interest rules, though future legislative changes—such as <strong>capping capital gains rates for high earners</strong>—remain a possibility
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=763s" target="_blank" rel="noopener noreferrer">00:12:43</a>.
+          </li>
+        </ul>
+
+        <div class="compare-grid">
+          <div class="compare-box">
+            <div class="compare-label">Traditional Path</div>
+            <div class="compare-head">Personal Capital + Ordinary Income</div>
+            <div class="compare-copy">Requires contributing personal cash up front, while active compensation is typically taxed at higher ordinary income rates.</div>
+          </div>
+          <div class="compare-box highlight">
+            <div class="compare-label">Real Estate Carried Interest</div>
+            <div class="compare-head">Syndication Effort + Capital Gains</div>
+            <div class="compare-copy">Earns a deal stake by organizing and syndicating investments, with real estate explicitly excluded from certain restrictive IRS carried-interest rules.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 4 -->
+      <article class="section-card" id="sec-compliance" data-topic="compliance">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">04</span>
+            <h2>Navigating Rapid Tax Changes &amp; State Obligations</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=924s" target="_blank" rel="noopener noreferrer">▶ 00:15:24</a>
+        </div>
+        <ul class="point-list">
+          <li>
+            <strong>Engage Specialized Tax Professionals:</strong> Tax laws are complex and subject to frequent, rapid changes, making it essential for <strong>real estate syndicators and business owners</strong> to engage specialized tax professionals to avoid significant financial losses
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=924s" target="_blank" rel="noopener noreferrer">00:15:24</a>.
+          </li>
+          <li>
+            <strong>Business Meals &amp; Aggressive State Taxes:</strong> Updates noted in the briefing include a <strong>temporary 100% deduction for business-related meals</strong>, and investors are advised to account for both <strong>federal and increasingly aggressive state-level tax obligations</strong>
+            <a class="inline-ts" href="https://www.youtube.com/watch?v=zQkrbvVDobM&t=984s" target="_blank" rel="noopener noreferrer">00:16:24</a>.
+          </li>
+        </ul>
+
+        <div class="checklist" aria-label="Document Action Checklist">
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text">Map target assets to active tax incentives (credits, deductions, or housing programs) before structuring capital.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text">Verify current bonus depreciation phase-out percentages and active federal rules with a tax advisor.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text">Confirm IRS real estate carried-interest eligibility and structure documentation before syndicating a deal.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text">Model state-level tax exposure alongside federal planning—do not rely on federal incentives alone.</span>
+          </label>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>Based on <em>"Buy These Assets, And The Government Will Fund It For You"</em> (Created Aug 3, 2026)</span>
+    <a href="https://www.youtube.com/watch?v=zQkrbvVDobM" target="_blank" rel="noopener noreferrer">Original YouTube Video ↗</a>
+  </footer>
+
+  <script>
+    (function () {
+      const progressFill = document.getElementById("progressFill");
+      const searchInput = document.getElementById("searchInput");
+      const cards = Array.from(document.querySelectorAll(".section-card"));
+      const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
+      const emptySearch = document.getElementById("emptySearch");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const workspace = document.getElementById("workspace");
+      const focusBtn = document.getElementById("focusBtn");
+      const fontUpBtn = document.getElementById("fontUpBtn");
+      const fontDownBtn = document.getElementById("fontDownBtn");
+
+      let activeTopic = "all";
+
+      // Scroll progress bar
+      function updateProgress() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // Active TOC highlight
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+      );
+      cards.forEach((card) => observer.observe(card));
+
+      // Combined search + category filter
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesTopic = activeTopic === "all" || card.dataset.topic === activeTopic;
+          const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+          const show = matchesTopic && matchesQuery;
+          card.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+        emptySearch.style.display = visible === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          filterChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeTopic = chip.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      // Focus mode
+      focusBtn.addEventListener("click", () => {
+        const isFocus = workspace.classList.toggle("focus-mode");
+        focusBtn.classList.toggle("active", isFocus);
+        focusBtn.textContent = isFocus ? "Show Outline" : "Focus Mode";
+      });
+
+      // Font size controls
+      let fontSizeRem = 1.0625;
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--body-size", fontSizeRem + "rem");
+      }
+      fontUpBtn.addEventListener("click", () => {
+        fontSizeRem = Math.min(1.3125, +(fontSizeRem + 0.0625).toFixed(4));
+        applyFontSize();
+      });
+      fontDownBtn.addEventListener("click", () => {
+        fontSizeRem = Math.max(0.9375, +(fontSizeRem - 0.0625).toFixed(4));
+        applyFontSize();
+      });
+
+      // Cost recovery visualizer
+      const assetCostInput = document.getElementById("assetCost");
+      const spreadYearsInput = document.getElementById("spreadYears");
+      const immOut = document.getElementById("immOut");
+      const stdLabel = document.getElementById("stdLabel");
+      const stdOut = document.getElementById("stdOut");
+      const stdBar = document.getElementById("stdBar");
+
+      function updateRecovery() {
+        const basis = Math.max(0, Number(assetCostInput.value) || 0);
+        const yrs = Math.max(1, Number(spreadYearsInput.value) || 27.5);
+        const annualStd = basis / yrs;
+        const stdPct = (1 / yrs) * 100;
+
+        immOut.textContent = "$" + Math.round(basis).toLocaleString("en-US") + " (100%)";
+        stdLabel.textContent = "Standard Over-Time Deduction (Year 1 of " + yrs + " yrs)";
+        stdOut.textContent = "$" + Math.round(annualStd).toLocaleString("en-US") + " (" + stdPct.toFixed(1) + "%)";
+        stdBar.style.width = Math.min(100, stdPct).toFixed(1) + "%";
+      }
+
+      assetCostInput.addEventListener("input", updateRecovery);
+      spreadYearsInput.addEventListener("change", updateRecovery);
+      updateRecovery();
+
+      // Interactive checklist styling
+      document.querySelectorAll(".check-item input[type='checkbox']").forEach((box) => {
+        box.addEventListener("change", () => {
+          box.closest(".check-item").classList.toggle("checked", box.checked);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
